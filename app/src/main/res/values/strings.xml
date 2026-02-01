@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Sole Mates by Vladislav Zolotukhin</string>
+    <string name="btnCart">Add to Cart</string>
+    <string name="search">Search</string>
+    <string name="category">Category : </string>
+    <string name="findName">Find product by name…</string>
+    <string name="btnRemoveCart">Remove From Cart</string>
+    <string name="subtotal">Sub-Total : </string>
+    <string name="taxes">Tax : </string>
+    <string name="total">Total : </string>
+    <string name="checkout">Buy Now</string>
+    <string name="continueShopping">Back</string>
+    <string name="goToCart">Go to Cart</string>
+</resources>
