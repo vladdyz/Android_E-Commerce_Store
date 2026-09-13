@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Sole Mates by Vladislav Zolotukhin</string>
+    <string name="app_name">Sole Mates</string>
     <string name="btnCart">Add to Cart</string>
     <string name="search">Search</string>
     <string name="category">Category : </string>
