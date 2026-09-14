@@ -3,6 +3,7 @@
 [![Android Studio](https://img.shields.io/badge/Android%20Studio-1976D2?logo=androidstudio&logoColor=fff)](#)
 [![Kotlin](https://img.shields.io/badge/Kotlin-%237F52FF.svg?logo=kotlin&logoColor=white)](#)
 ![Database](https://img.shields.io/badge/SQLite-%2307405e.svg?logo=sqlite&logoColor=white)
+[![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)](#)
 
 A native Android storefront built in Kotlin, backed by a local Room (SQLite) database. Browse a
 catalogue of ~50 products across 11 categories, filter by category and product name, and build a
