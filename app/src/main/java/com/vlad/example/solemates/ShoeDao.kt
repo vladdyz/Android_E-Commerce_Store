@@ -20,6 +20,8 @@ interface ShoeDao {
     fun findByCategory(type : String): List<Shoe>
     @Query("DELETE FROM Shoe")
     fun deleteAll()
+    @Query("SELECT * FROM shoe WHERE name LIKE :name AND (:type = 'All' OR type LIKE :type)")
+    fun search(name: String, type: String): List<Shoe>
 
 
 }

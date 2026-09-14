@@ -124,18 +124,19 @@ class MainActivity : AppCompatActivity(), ShoeAdapter.OnProductClickListener {
                         }
                     }
 
-                    // filter products by their type (Running Shoes, Sportswear, etc...)
-                    var filteredList: List<Shoe> = if (selectedCategory != "All") {
-                        dao.findByCategory(selectedCategory)
-                    } else {
-                        dao.retrieveAll() // no category filter if "All" is selected
-                    }
-
+                    // both filters are active
+                    var filteredList: List<Shoe> = if (selectedCategory != "All" && searchQuery.isNotEmpty()) {
+                        dao.search("%$searchQuery%", selectedCategory)
                     // search for specific product
-                    if (searchQuery.isNotEmpty()) {
+                    } else if (searchQuery.isNotEmpty()) {
                         // this could be empty if the product doesn't exist (no match on name or wrong category)
-                        val found: List<Shoe> = dao.findByName("%$searchQuery%")
-                        filteredList = found
+                        dao.findByName("%$searchQuery%")
+                    // filter products by their type (Running Shoes, Sportswear, etc...)
+                    } else if (selectedCategory != "All") {
+                        dao.findByCategory(selectedCategory)
+                    }
+                    else {
+                        dao.retrieveAll()
                     }
 
                     // if the above search filters didn't return any products (ex: a user searched by name and found nothing)

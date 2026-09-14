@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.concurrent.Executors
 
+const val ONTARIO_HST_RATE = 0.13
+
 class CartActivity : AppCompatActivity() {
     private lateinit var db: AppDatabase
     private lateinit var cartDao: CartDao
@@ -22,6 +24,7 @@ class CartActivity : AppCompatActivity() {
     // this caused slowed down performance
     // all operations now use only one executor and performs them sequentially
     val executor = Executors.newSingleThreadExecutor()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,8 +53,9 @@ class CartActivity : AppCompatActivity() {
 
         val btnCart : Button = findViewById(R.id.btnBack)
         btnCart.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+//            val intent = Intent(this, MainActivity::class.java)
+//            startActivity(intent)
+            finish()
         }
 
         val btnCheckout : Button = findViewById(R.id.btnCheckout)
@@ -82,7 +86,7 @@ class CartActivity : AppCompatActivity() {
             val items = cartDao.retrieveAll()
 
             val subtotal = items.sumOf { it.price * it.qty }
-            val tax = subtotal * 0.13
+            val tax = subtotal * ONTARIO_HST_RATE
             val total = subtotal + tax
             val tvSubTotalValue : TextView = findViewById(R.id.tvSubTotalValue)
             val tvTaxValue : TextView = findViewById(R.id.tvTaxValue)
